@@ -1,0 +1,792 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Personal developer portfolio of Yogesh Ghule, Fullstack Web Developer, showcasing skills, projects, and contact links.">
+  <title>Yogesh Ghule — Fullstack Web Developer</title>
+  <style>
+    /* ==========================================================================
+       1. Design Tokens & Base Styles (3-Color Accessible Palette)
+       ========================================================================== */
+    :root {
+      /* Core 3-color palette */
+      --ink: #0f172a;          /* Deep slate for high-contrast typography */
+      --brand: #1d4ed8;        /* Cobalt blue for primary actions & accents */
+      --surface: #f8fafc;      /* Clean light slate page background */
+
+      /* Supporting tints derived from the core palette */
+      --surface-card: #ffffff;
+      --ink-muted: #475569;
+      --brand-hover: #1e40af;
+      --brand-soft: #eff6ff;
+      --border: #e2e8f0;
+
+      /* Layout & typography tokens */
+      --max-width: 60rem;      /* 960px centered container */
+      --radius: 0.75rem;
+      --radius-sm: 0.5rem;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.1), 0 4px 10px -6px rgba(15, 23, 42, 0.06);
+      --transition: 200ms ease;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--surface);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Accessible keyboard focus indicator */
+    :focus-visible {
+      outline: 3px solid var(--brand);
+      outline-offset: 3px;
+      border-radius: 0.25rem;
+    }
+
+    /* Skip link for keyboard users */
+    .skip-link {
+      position: absolute;
+      top: -3rem;
+      left: 1rem;
+      background: var(--brand);
+      color: #ffffff;
+      padding: 0.6rem 1rem;
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      font-weight: 600;
+      z-index: 100;
+      transition: top var(--transition);
+    }
+
+    .skip-link:focus {
+      top: 1rem;
+    }
+
+    /* Shared centered layout container */
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* Typography hierarchy */
+    h1, h2, h3 {
+      margin-top: 0;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    h1 {
+      font-size: clamp(1.9rem, 4vw, 2.75rem);
+      margin-bottom: 1rem;
+    }
+
+    h2 {
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      margin-bottom: 0.5rem;
+    }
+
+    h3 {
+      font-size: 1.15rem;
+      margin-bottom: 0.5rem;
+    }
+
+    p {
+      margin-top: 0;
+      color: var(--ink-muted);
+    }
+
+    /* ==========================================================================
+       2. Header & Flexbox Navigation
+       ========================================================================== */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1rem 0;
+    }
+
+    .brand {
+      font-size: 1.125rem;
+      font-weight: 800;
+      color: var(--ink);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .brand-dot {
+      width: 0.625rem;
+      height: 0.625rem;
+      border-radius: 50%;
+      background-color: var(--brand);
+      display: inline-block;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.5rem 0.9rem;
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border-radius: var(--radius-sm);
+      transition: background-color var(--transition), color var(--transition);
+    }
+
+    .nav-links a:hover {
+      background-color: var(--brand-soft);
+      color: var(--brand);
+    }
+
+    /* ==========================================================================
+       3. Sections & Shared Components
+       ========================================================================== */
+    section {
+      padding: 4rem 0;
+      scroll-margin-top: 4.5rem;
+    }
+
+    .section-header {
+      margin-bottom: 2rem;
+    }
+
+    .section-subtitle {
+      font-size: 1rem;
+      max-width: 38rem;
+      margin-bottom: 0;
+    }
+
+    /* Buttons */
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-top: 1.5rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.35rem;
+      min-height: 2.75rem; /* 44px accessible tap target */
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      transition: transform var(--transition), background-color var(--transition), border-color var(--transition), box-shadow var(--transition), color var(--transition);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background-color: var(--brand);
+      color: #ffffff;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--brand-hover);
+      box-shadow: var(--shadow-md);
+    }
+
+    .btn-secondary {
+      background-color: var(--surface-card);
+      color: var(--ink);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--brand);
+      color: var(--brand);
+      background-color: var(--brand-soft);
+    }
+
+    /* ==========================================================================
+       4. Hero / About Section (#about)
+       ========================================================================== */
+    .hero-grid {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2.5rem;
+    }
+
+    .hero-content {
+      flex: 1 1 60%;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--brand);
+      background-color: var(--brand-soft);
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+
+    .hero-bio {
+      font-size: 1.075rem;
+      max-width: 36rem;
+      margin-bottom: 0;
+    }
+
+    .hero-avatar {
+      flex: 0 0 auto;
+      width: 13rem;
+      height: 13rem;
+      border-radius: 1.5rem;
+      background-color: var(--surface-card);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-md);
+      padding: 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-avatar svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      border-radius: 1rem;
+    }
+
+    /* ==========================================================================
+       5. Skills Section (#skills) — CSS Grid
+       ========================================================================== */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .skill-card {
+      background-color: var(--surface-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem;
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+    }
+
+    .skill-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--brand);
+    }
+
+    .skill-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.25rem;
+      height: 2.25rem;
+      border-radius: var(--radius-sm);
+      background-color: var(--brand-soft);
+      color: var(--brand);
+      font-weight: 800;
+      font-size: 0.85rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .skill-card p {
+      font-size: 0.925rem;
+      margin-bottom: 0;
+    }
+
+    /* ==========================================================================
+       6. Projects Section (#projects) — CSS Grid
+       ========================================================================== */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      background-color: var(--surface-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--brand);
+    }
+
+    .project-preview {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background-color: var(--brand-soft);
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .project-preview svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .project-body {
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .project-body p {
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+    }
+
+    .tech-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      list-style: none;
+      margin: 0 0 1.25rem 0;
+      padding: 0;
+    }
+
+    .tech-list li {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--brand);
+      background-color: var(--brand-soft);
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+    }
+
+    .project-links {
+      margin-top: auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .project-links .btn {
+      padding: 0.55rem 1rem;
+      font-size: 0.875rem;
+    }
+
+    /* ==========================================================================
+       7. Contact Section (#contact)
+       ========================================================================== */
+    .contact-box {
+      background-color: var(--surface-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2.5rem 2rem;
+      box-shadow: var(--shadow-sm);
+      text-align: center;
+    }
+
+    .contact-box p {
+      max-width: 34rem;
+      margin: 0 auto 1.75rem auto;
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.85rem;
+    }
+
+    /* ==========================================================================
+       8. Footer
+       ========================================================================== */
+    footer {
+      border-top: 1px solid var(--border);
+      background-color: var(--surface-card);
+      padding: 2rem 0;
+      margin-top: 2rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+    }
+
+    .footer-inner p {
+      margin: 0;
+    }
+
+    .back-to-top {
+      color: var(--brand);
+      font-weight: 600;
+      text-decoration: none;
+      padding: 0.4rem 0.75rem;
+      border-radius: var(--radius-sm);
+      transition: background-color var(--transition);
+    }
+
+    .back-to-top:hover {
+      background-color: var(--brand-soft);
+    }
+
+    /* ==========================================================================
+       9. Mobile-Responsive Media Query (<= 700px)
+       ========================================================================== */
+    @media (max-width: 700px) {
+      section {
+        padding: 2.75rem 0;
+      }
+
+      /* Stack navigation vertically with generous tap targets */
+      .navbar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.75rem;
+      }
+
+      .brand {
+        justify-content: center;
+      }
+
+      .nav-links {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.35rem;
+      }
+
+      .nav-links a {
+        min-height: 2.75rem; /* 44px tap target */
+        background-color: var(--surface);
+      }
+
+      /* Stack hero vertically with avatar on top */
+      .hero-grid {
+        flex-direction: column-reverse;
+        text-align: center;
+        gap: 1.75rem;
+      }
+
+      .hero-avatar {
+        width: 10.5rem;
+        height: 10.5rem;
+      }
+
+      .btn-group,
+      .contact-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .btn {
+        width: 100%;
+        min-height: 3rem; /* Enlarged tap target on phones */
+      }
+
+      .contact-box {
+        padding: 2rem 1.25rem;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+  <a class="skip-link" href="#about">Skip to main content</a>
+
+  <!-- Semantic Header with Flexbox Navigation -->
+  <header>
+    <div class="container navbar">
+      <a class="brand" href="#top" aria-label="Yogesh Ghule Home">
+        <span class="brand-dot" aria-hidden="true"></span>
+        Yogesh Ghule
+      </a>
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main>
+    <!-- Section 1: Hero / About -->
+    <section id="about" aria-labelledby="about-heading">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="eyebrow">Available for Internships &amp; Projects</span>
+          <h1 id="about-heading">Yogesh Ghule — Fullstack Web Developer</h1>
+          <p class="hero-bio">
+            I design and build fast, accessible, and mobile-first web applications with clean semantic HTML, modern CSS, and JavaScript.
+            Passionate about turning complex ideas into intuitive, reliable user experiences.
+          </p>
+          <div class="btn-group">
+            <a class="btn btn-primary" href="#projects">View Projects</a>
+            <a class="btn btn-secondary" href="#contact">Contact Me</a>
+          </div>
+        </div>
+
+        <!-- Crisp Inline SVG Developer Avatar with Accessible Alt Label -->
+        <div class="hero-avatar">
+          <svg viewBox="0 0 200 200" role="img" aria-label="Illustrated portrait avatar of developer Yogesh Ghule">
+            <title>Illustrated portrait avatar of developer Yogesh Ghule</title>
+            <rect width="200" height="200" rx="20" fill="#eff6ff" />
+            <circle cx="100" cy="100" r="76" fill="#dbeafe" />
+            <!-- Shoulders / Shirt -->
+            <path d="M42 184 C46 144, 70 132, 100 132 C130 132, 154 144, 158 184 Z" fill="#1d4ed8" />
+            <!-- Collar Accent -->
+            <path d="M84 132 L100 150 L116 132 Z" fill="#0f172a" />
+            <!-- Neck -->
+            <rect x="88" y="114" width="24" height="24" rx="10" fill="#f1c27d" />
+            <!-- Head -->
+            <circle cx="100" cy="86" r="36" fill="#f1c27d" />
+            <!-- Hair -->
+            <path d="M64 82 C64 56, 80 44, 102 44 C124 44, 138 58, 136 82 C130 68, 118 62, 100 62 C82 62, 70 68, 64 82 Z" fill="#0f172a" />
+            <!-- Glasses -->
+            <rect x="74" y="80" width="20" height="14" rx="4" fill="none" stroke="#0f172a" stroke-width="3" />
+            <rect x="106" y="80" width="20" height="14" rx="4" fill="none" stroke="#0f172a" stroke-width="3" />
+            <line x1="94" y1="87" x2="106" y2="87" stroke="#0f172a" stroke-width="3" />
+            <!-- Eyes -->
+            <circle cx="84" cy="87" r="2.5" fill="#0f172a" />
+            <circle cx="116" cy="87" r="2.5" fill="#0f172a" />
+            <!-- Smile -->
+            <path d="M90 104 Q100 112 110 104" fill="none" stroke="#0f172a" stroke-width="3" stroke-linecap="round" />
+            <!-- Code Symbol Badge -->
+            <rect x="132" y="138" width="44" height="28" rx="8" fill="#0f172a" />
+            <text x="154" y="157" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="14" font-weight="700">&lt;/&gt;</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Skills -->
+    <section id="skills" aria-labelledby="skills-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="skills-heading">Core Skills</h2>
+          <p class="section-subtitle">
+            Foundational web technologies I use every day to build responsive, maintainable interfaces.
+          </p>
+        </div>
+
+        <ul class="skills-grid">
+          <li class="skill-card">
+            <span class="skill-badge" aria-hidden="true">H5</span>
+            <h3>HTML5 &amp; Semantic Markup</h3>
+            <p>Structuring accessible, SEO-friendly documents with meaningful landmarks and headings.</p>
+          </li>
+
+          <li class="skill-card">
+            <span class="skill-badge" aria-hidden="true">C3</span>
+            <h3>CSS3 Flexbox &amp; Grid</h3>
+            <p>Crafting clean, modern page layouts and reusable card systems without heavy frameworks.</p>
+          </li>
+
+          <li class="skill-card">
+            <span class="skill-badge" aria-hidden="true">RD</span>
+            <h3>Responsive Web Design</h3>
+            <p>Adapting typography, grids, and tap targets seamlessly across 360px phones to desktop displays.</p>
+          </li>
+
+          <li class="skill-card">
+            <span class="skill-badge" aria-hidden="true">JS</span>
+            <h3>JavaScript (ES6+)</h3>
+            <p>Building interactive UI features, DOM manipulation, and asynchronous API integrations.</p>
+          </li>
+
+          <li class="skill-card">
+            <span class="skill-badge" aria-hidden="true">GT</span>
+            <h3>Git &amp; GitHub</h3>
+            <p>Managing version control, branching workflows, and live deployments with GitHub Pages.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Section 3: Projects -->
+    <section id="projects" aria-labelledby="projects-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="projects-heading">Featured Projects</h2>
+          <p class="section-subtitle">
+            Selected work demonstrating clean UI architecture, responsive grids, and practical problem-solving.
+          </p>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Project 1: TaskFlow -->
+          <article class="project-card">
+            <div class="project-preview">
+              <svg viewBox="0 0 400 225" role="img" aria-label="Interface preview illustration of TaskFlow Minimalist Task Manager showing a clean checklist board">
+                <title>TaskFlow — Minimalist Task Manager preview</title>
+                <rect width="400" height="225" fill="#eff6ff" />
+                <rect x="36" y="24" width="328" height="177" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" />
+                <rect x="36" y="24" width="328" height="36" rx="12" fill="#0f172a" />
+                <circle cx="56" cy="42" r="5" fill="#64748b" />
+                <circle cx="72" cy="42" r="5" fill="#64748b" />
+                <rect x="94" y="37" width="90" height="10" rx="5" fill="#1d4ed8" />
+                <!-- Task Rows -->
+                <rect x="56" y="76" width="288" height="28" rx="6" fill="#f8fafc" stroke="#e2e8f0" />
+                <circle cx="72" cy="90" r="6" fill="#1d4ed8" />
+                <rect x="88" y="86" width="140" height="8" rx="4" fill="#0f172a" />
+                <rect x="56" y="114" width="288" height="28" rx="6" fill="#f8fafc" stroke="#e2e8f0" />
+                <circle cx="72" cy="128" r="6" fill="#1d4ed8" />
+                <rect x="88" y="124" width="180" height="8" rx="4" fill="#475569" />
+                <rect x="56" y="152" width="288" height="28" rx="6" fill="#f8fafc" stroke="#e2e8f0" />
+                <circle cx="72" cy="166" r="6" fill="none" stroke="#1d4ed8" stroke-width="2" />
+                <rect x="88" y="162" width="120" height="8" rx="4" fill="#94a3b8" />
+              </svg>
+            </div>
+
+            <div class="project-body">
+              <h3>TaskFlow — Minimalist Task Manager</h3>
+              <p>A distraction-free daily planner with priority filters, keyboard shortcuts, and local storage persistence.</p>
+              <ul class="tech-list" aria-label="Technologies used">
+                <li>HTML5</li>
+                <li>CSS Grid</li>
+                <li>JavaScript</li>
+              </ul>
+              <div class="project-links">
+                <a class="btn btn-primary" href="https://example.com/taskflow" target="_blank" rel="noopener noreferrer">Live Demo</a>
+                <a class="btn btn-secondary" href="https://github.com/yogeshghule/taskflow" target="_blank" rel="noopener noreferrer">GitHub</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2: WeatherPulse -->
+          <article class="project-card">
+            <div class="project-preview">
+              <svg viewBox="0 0 400 225" role="img" aria-label="Interface preview illustration of WeatherPulse Local Forecast App showing temperature and 3-day outlook">
+                <title>WeatherPulse — Local Forecast App preview</title>
+                <rect width="400" height="225" fill="#eff6ff" />
+                <rect x="36" y="24" width="328" height="177" rx="12" fill="#0f172a" />
+                <!-- Sun & Cloud Graphic -->
+                <circle cx="104" cy="86" r="24" fill="#facc15" />
+                <path d="M96 106 H148 A14 14 0 0 0 148 78 A18 18 0 0 0 114 74 A16 16 0 0 0 96 106 Z" fill="#ffffff" />
+                <!-- Temperature Display -->
+                <text x="190" y="96" fill="#ffffff" font-family="system-ui, sans-serif" font-size="38" font-weight="800">27°C</text>
+                <text x="192" y="116" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="13">Partly Cloudy • Kolhapur</text>
+                <!-- 3-Day Mini Cards -->
+                <rect x="56" y="140" width="88" height="44" rx="8" fill="#1e293b" />
+                <rect x="156" y="140" width="88" height="44" rx="8" fill="#1d4ed8" />
+                <rect x="256" y="140" width="88" height="44" rx="8" fill="#1e293b" />
+                <rect x="74" y="156" width="52" height="6" rx="3" fill="#cbd5e1" />
+                <rect x="174" y="156" width="52" height="6" rx="3" fill="#ffffff" />
+                <rect x="274" y="156" width="52" height="6" rx="3" fill="#cbd5e1" />
+              </svg>
+            </div>
+
+            <div class="project-body">
+              <h3>WeatherPulse — Local Forecast App</h3>
+              <p>A responsive weather dashboard displaying real-time conditions, humidity metrics, and a 5-day forecast.</p>
+              <ul class="tech-list" aria-label="Technologies used">
+                <li>HTML5</li>
+                <li>CSS Flexbox</li>
+                <li>Fetch API</li>
+              </ul>
+              <div class="project-links">
+                <a class="btn btn-primary" href="https://example.com/weatherpulse" target="_blank" rel="noopener noreferrer">Live Demo</a>
+                <a class="btn btn-secondary" href="https://github.com/yogeshghule/weatherpulse" target="_blank" rel="noopener noreferrer">GitHub</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Contact -->
+    <section id="contact" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="contact-box">
+          <h2 id="contact-heading">Let's Connect</h2>
+          <p>
+            Looking for a dedicated Fullstack Web Development intern or collaborator? Reach out via email or connect with me on my social profiles below.
+          </p>
+          <div class="contact-actions">
+            <a class="btn btn-primary" href="mailto:yogesh.ghule@example.com">Email Me</a>
+            <a class="btn btn-secondary" href="https://github.com/yogeshghule" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a class="btn btn-secondary" href="https://linkedin.com/in/yogeshghule" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a class="btn btn-secondary" href="https://x.com/yogeshghule" target="_blank" rel="noopener noreferrer">X / Twitter</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Semantic Footer -->
+  <footer>
+    <div class="container footer-inner">
+      <p>&copy; 2026 Yogesh Ghule. Built with semantic HTML5 &amp; CSS3.</p>
+      <a class="back-to-top" href="#top">Back to top &uarr;</a>
+    </div>
+  </footer>
+</body>
+</html>
